@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeekReel — Les films geek à venir</title>
+<meta name="description" content="Calendrier des films geek à venir : super-héros, science-fiction, fantasy, jeux vidéo, animation. Réalisateurs, casting et bandes-annonces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07080f; --panel:#10131f; --panel2:#161a2a; --line:#242a40;
+    --txt:#e8ebf5; --mute:#8d94ad; --cyan:#22e4ff; --pink:#ff3ea5; --yel:#ffd23f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh;
+    background-image:radial-gradient(circle at 15% -10%,rgba(34,228,255,.13),transparent 40%),radial-gradient(circle at 90% 10%,rgba(255,62,165,.12),transparent 40%);}
+  a{color:inherit}
+  header{padding:56px 24px 28px;text-align:center;position:relative}
+  .logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:.04em;
+    background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{color:var(--mute);margin-top:8px;font-size:1.05rem}
+  .next{margin:28px auto 0;max-width:720px;background:linear-gradient(135deg,rgba(34,228,255,.1),rgba(255,62,165,.1));
+    border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left}
+  .next small{color:var(--mute);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+  .next h2{font-size:1.25rem}
+  .count{font-family:Orbitron,sans-serif;font-size:2rem;color:var(--yel);white-space:nowrap}
+  .count span{font-size:.8rem;color:var(--mute);font-family:Inter}
+  .controls{position:sticky;top:0;z-index:5;background:rgba(7,8,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 24px}
+  .controls-in{max-width:1200px;margin:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  input[type=search]{flex:1 1 240px;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 14px;font:inherit}
+  input[type=search]:focus{outline:2px solid var(--cyan);border-color:transparent}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:.86rem;transition:.15s}
+  .chip:hover{color:var(--txt)}
+  .chip.on{background:var(--cyan);color:#001318;border-color:var(--cyan);font-weight:600}
+  main{max-width:1200px;margin:auto;padding:28px 24px 60px}
+  .month{font-family:Orbitron,sans-serif;font-size:1.05rem;color:var(--cyan);letter-spacing:.08em;margin:34px 0 14px;display:flex;align-items:center;gap:12px;text-transform:uppercase}
+  .month::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);border-color:#3a4366}
+  .banner{height:118px;position:relative;display:flex;align-items:flex-end;padding:14px 16px}
+  .banner .em{position:absolute;right:14px;top:8px;font-size:3.6rem;opacity:.9;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+  .genre{background:rgba(0,0,0,.55);font-size:.72rem;padding:4px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .title{font-size:1.18rem;font-weight:600;line-height:1.25}
+  .orig{color:var(--mute);font-size:.82rem;margin-top:2px}
+  .date{display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+  .date b{color:var(--yel)}
+  .days{font-size:.78rem;color:var(--mute);background:var(--panel2);padding:3px 9px;border-radius:999px}
+  .days.soon{color:#001318;background:var(--yel);font-weight:600}
+  .meta{font-size:.88rem;color:#c4c9db}
+  .meta strong{color:var(--mute);font-weight:500;display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+  .syn{font-size:.88rem;color:var(--mute)}
+  .actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;padding:9px 10px;border-radius:10px;font-size:.86rem;font-weight:600;border:1px solid var(--line)}
+  .btn.yt{background:var(--pink);border-color:var(--pink);color:#fff}
+  .btn.yt:hover{filter:brightness(1.1)}
+  .btn.info:hover{border-color:var(--cyan);color:var(--cyan)}
+  .flag{font-size:.7rem;color:var(--mute);margin-left:6px}
+  .empty{text-align:center;color:var(--mute);padding:60px 0}
+  footer{border-top:1px solid var(--line);color:var(--mute);font-size:.82rem;text-align:center;padding:26px 24px 40px}
+  footer a{color:var(--cyan)}
+  .g-superhero{background:linear-gradient(135deg,#6a0f2e,#c41e3a 55%,#ff7a18)}
+  .g-sf{background:linear-gradient(135deg,#0b1f4a,#1662a8 55%,#22e4ff)}
+  .g-fantasy{background:linear-gradient(135deg,#1c3b1a,#3f7a2a 55%,#c9b458)}
+  .g-jeuvideo{background:linear-gradient(135deg,#2b0b4a,#6c2bd9 55%,#ff3ea5)}
+  .g-animation{background:linear-gradient(135deg,#4a2a00,#e08a00 55%,#ffd23f)}
+  .g-horreur{background:linear-gradient(135deg,#0a0a0a,#3b0b0b 55%,#7a1010)}
+  .g-monstres{background:linear-gradient(135deg,#062a2a,#0e6b5c 55%,#5ad1a1)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GEEKREEL</div>
+  <p class="tag">Tous les films geek qui arrivent au cinéma : réalisateurs, casting et bandes-annonces</p>
+  <div class="next" id="next"></div>
+</header>
+
+<div class="controls">
+  <div class="controls-in">
+    <input type="search" id="q" placeholder="Rechercher un film, un réalisateur, un acteur…" aria-label="Rechercher">
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main id="list"></main>
+
+<footer>
+  Dates de sortie françaises quand elles sont annoncées ; sinon date américaine, marquée <b>🇺🇸</b>.
+  Les dates bougent souvent : vérifie avant d'aller en salle.<br>
+  Sources : AlloCiné, Pathé, ICv2, Geek Vibes Nation, Sortiraparis, presse ciné. Mise à jour : décembre 2026.
+  <br>Les films dont la date est passée disparaissent automatiquement de la liste.
+</footer>
+
+<script>
+const FILMS = [
+  {t:"Avengers : Doomsday", o:"Avengers: Doomsday", d:"2026-12-16", g:"superhero", e:"🛡️",
+   r:"Anthony et Joe Russo",
+   c:"Robert Downey Jr. (Docteur Fatalis), Chris Evans, Chris Hemsworth, Pedro Pascal, Channing Tatum, Anthony Mackie, Sebastian Stan, Patrick Stewart, Ian McKellen",
+   s:"Avengers, X-Men et Quatre Fantastiques réunis face à Docteur Fatalis. Première partie du diptyque qui conclut la Saga du Multivers."},
+  {t:"Dune : Troisième partie", o:"Dune: Part Three", d:"2026-12-16", g:"sf", e:"🏜️",
+   r:"Denis Villeneuve",
+   c:"Timothée Chalamet, Zendaya, Jason Momoa, Anya Taylor-Joy, Robert Pattinson",
+   s:"Adaptation du Messie de Dune : douze ans plus tard, Paul Atréides est empereur et ses ennemis complotent pour le renverser."},
+  {t:"Children of Blood and Bone", o:"Children of Blood and Bone", d:"2027-01-15", us:true, g:"fantasy", e:"🔮",
+   r:"Gina Prince-Bythewood",
+   c:"Thuso Mbedu, Amandla Stenberg, Damson Idris, Cynthia Erivo, Idris Elba, Viola Davis",
+   s:"Zélie part rendre la magie volée à son peuple dans le royaume d'Orïsha. D'après le roman de Tomi Adeyemi."},
+  {t:"Narnia : Le Neveu du magicien", o:"Narnia: The Magician's Nephew", d:"2027-02-12", us:true, g:"fantasy", e:"🦁",
+   r:"Greta Gerwig",
+   c:"Emma Mackey, Carey Mulligan, Daniel Craig, Meryl Streep, David McKenna, Beatrice Campbell",
+   s:"Préquel racontant la naissance de Narnia. En salles d'abord, puis sur Netflix le 2 avril 2027."},
+  {t:"Star Wars : Un nouvel espoir (ressortie 50 ans)", o:"Star Wars: A New Hope", d:"2027-02-19", us:true, g:"sf", e:"⭐",
+   r:"George Lucas",
+   c:"Mark Hamill, Harrison Ford, Carrie Fisher, Alec Guinness",
+   s:"Le film original de 1977 revient au cinéma dans une version restaurée pour ses 50 ans."},
+  {t:"Kaamelott – Deuxième volet (partie 2)", o:"Kaamelott", d:"2027-03-10", g:"fantasy", e:"⚔️",
+   r:"Alexandre Astier",
+   c:"Alexandre Astier et la troupe de Kaamelott (casting détaillé à confirmer)",
+   s:"La suite de la saga arthurienne d'Alexandre Astier."},
+  {t:"L'Exorciste : Martyrs", o:"The Exorcist: Martyrs", d:"2027-03-12", us:true, g:"horreur", e:"✝️",
+   r:"Mike Flanagan",
+   c:"Scarlett Johansson, Chiwetel Ejiofor, Diane Lane, Laurence Fishburne, Carla Gugino",
+   s:"Une inspectrice du NYPD est rattrapée par son passé quand une force démoniaque s'en prend à son fils."},
+  {t:"Sonic 4", o:"Sonic the Hedgehog 4", d:"2027-03-19", us:true, g:"jeuvideo", e:"💨",
+   r:"Non communiqué",
+   c:"Kristen Bell (Amy Rose)",
+   s:"Le hérisson bleu de SEGA revient, avec l'arrivée d'Amy Rose. Synopsis pas encore dévoilé."},
+  {t:"Godzilla x Kong : Supernova", o:"Godzilla x Kong: Supernova", d:"2027-03-26", us:true, g:"monstres", e:"🦖",
+   r:"Grant Sputore",
+   c:"Dan Stevens, Kaitlyn Dever, Jack O'Connell, Sam Neill, Delroy Lindo",
+   s:"Les deux Titans du Monsterverse s'affrontent à nouveau. Histoire gardée secrète."},
+  {t:"The Legend of Zelda", o:"The Legend of Zelda", d:"2027-04-28", g:"jeuvideo", e:"🗡️",
+   r:"Wes Ball",
+   c:"Bo Bragason (Zelda), Benjamin Evan Ainsworth (Link)",
+   s:"Première adaptation en prises de vues réelles de la saga Nintendo, à Hyrule."},
+  {t:"Star Wars : Starfighter", o:"Star Wars: Starfighter", d:"2027-05-26", g:"sf", e:"🚀",
+   r:"Shawn Levy",
+   c:"Ryan Gosling, Amy Adams, Matt Smith, Mia Goth, Aaron Pierre, Flynn Gray",
+   s:"Histoire originale : Kade Auberon, un aventurier cynique, est entraîné dans un voyage dangereux par son passé."},
+  {t:"Dragons 2", o:"How to Train Your Dragon 2", d:"2027-06-11", us:true, g:"fantasy", e:"🐉",
+   r:"Dean DeBlois",
+   c:"Mason Thames, Nico Parker",
+   s:"Suite du remake en prises de vues réelles : Harold et ses amis face à une armée de dragons."},
+  {t:"Spider-Man : Beyond the Spider-Verse", o:"Spider-Man: Beyond the Spider-Verse", d:"2027-06-23", g:"superhero", e:"🕷️",
+   r:"Bob Persichetti, Justin K. Thompson",
+   c:"Shameik Moore (Miles Morales)",
+   s:"Coincé dans le mauvais univers, Miles Morales tente de rentrer chez lui. Conclusion de la trilogie animée."},
+  {t:"Shrek 5", o:"Shrek 5", d:"2027-06-30", g:"animation", e:"🧅",
+   r:"Walt Dohrn, Conrad Vernon",
+   c:"Mike Myers, Eddie Murphy, Cameron Diaz, Zendaya, Marcello Hernández, Skyler Gisondo — VF : Alain Chabat, Lucien Jean-Baptiste",
+   s:"Retour à Fort Fort Lointain pour l'ogre et sa bande."},
+  {t:"Man of Tomorrow", o:"Man of Tomorrow", d:"2027-07-07", g:"superhero", e:"🦸",
+   r:"James Gunn",
+   c:"David Corenswet, Nicholas Hoult, Lars Eidinger (Brainiac), Rachel Brosnahan, Nathan Fillion, Isabela Merced",
+   s:"Superman et Lex Luthor forment une alliance fragile contre Brainiac. Suite de Superman (2025)."},
+  {t:"Minecraft 2", o:"A Minecraft Movie Squared", d:"2027-07-23", us:true, g:"jeuvideo", e:"⛏️",
+   r:"Non communiqué",
+   c:"Non communiqué",
+   s:"Suite d'Un film Minecraft, chez Warner Bros. et Legendary."},
+  {t:"Sans un bruit 3", o:"A Quiet Place Part III", d:"2027-07-30", us:true, g:"horreur", e:"🤫",
+   r:"John Krasinski",
+   c:"Non communiqué",
+   s:"La famille Abbott revient. Intrigue gardée secrète."},
+  {t:"Les Tortues Ninja : Mutant Mayhem 2", o:"Teenage Mutant Ninja Turtles: Mutant Mayhem 2", d:"2027-08-13", us:true, g:"animation", e:"🐢",
+   r:"Jeff Rowe",
+   c:"Non communiqué",
+   s:"Suite du film animé de 2023 ; le premier laissait entrevoir la menace Shredder."},
+  {t:"Les Simpson contre le futur : le film", o:"The Simpsons Movie 2", d:"2027-09-01", g:"animation", e:"🍩",
+   r:"Rob Oliver, Mike B. Anderson",
+   c:"Voix de la série",
+   s:"Vingt ans après le premier film, la famille jaune revient au cinéma."},
+  {t:"Le Grand Ailleurs", o:"The Great Beyond", d:"2027-09-29", g:"sf", e:"🌌",
+   r:"J.J. Abrams",
+   c:"Non communiqué",
+   s:"Retour de J.J. Abrams à la réalisation, huit ans après L'Ascension de Skywalker."},
+  {t:"Avengers : Secret Wars", o:"Avengers: Secret Wars", d:"2027-12-15", g:"superhero", e:"♾️",
+   r:"Anthony et Joe Russo",
+   c:"Robert Downey Jr., Tom Holland, Sadie Sink, Letitia Wright, Paul Bettany, Noah Jupe",
+   s:"Un an après Doomsday, le final de la Saga du Multivers."},
+  {t:"Le Seigneur des Anneaux : La Chasse à Gollum", o:"The Lord of the Rings: The Hunt for Gollum", d:"2027-12-15", g:"fantasy", e:"💍",
+   r:"Andy Serkis",
+   c:"Andy Serkis (Gollum), Ian McKellen, Elijah Wood, Lee Pace, Jamie Dornan, Kate Winslet, Leo Woodall, Anya Taylor-Joy",
+   s:"Aragorn traque Gollum, entre Le Hobbit et La Communauté de l'Anneau."},
+  {t:"The Batman : Partie II", o:"The Batman: Part II", d:"2028-02-18", us:true, g:"superhero", e:"🦇",
+   r:"Matt Reeves",
+   c:"Robert Pattinson",
+   s:"La suite de The Batman (2022), repoussée à 2028."}
+];
+
+const GENRES = {all:"Tous",superhero:"Super-héros",sf:"Science-fiction",fantasy:"Fantasy",jeuvideo:"Jeu vidéo",animation:"Animation",horreur:"Horreur",monstres:"Monstres"};
+const MOIS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+const today = new Date(); today.setHours(0,0,0,0);
+const dayMs = 86400000;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const daysTo = f => Math.round((parse(f.d) - today)/dayMs);
+const fmt = s => { const x = parse(s); return x.getDate()+" "+MOIS[x.getMonth()].toLowerCase()+" "+x.getFullYear(); };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yt = f => "https://www.youtube.com/results?search_query=" + encodeURIComponent(f.t + " bande annonce VF");
+const ac = f => "https://www.allocine.fr/rechercher/?q=" + encodeURIComponent(f.o);
+
+const upcoming = FILMS.filter(f => daysTo(f) >= 0).sort((a,b) => a.d.localeCompare(b.d));
+let genre = "all", query = "";
+
+function label(n){
+  if(n===0) return "Aujourd'hui !";
+  if(n===1) return "Demain";
+  if(n<31) return "J-"+n;
+  return "dans "+n+" jours";
+}
+
+function renderNext(){
+  const f = upcoming[0];
+  const el = document.getElementById("next");
+  if(!f){ el.style.display="none"; return; }
+  const n = daysTo(f);
+  const same = upcoming.filter(x => x.d === f.d).map(x => esc(x.t)).join(" + ");
+  el.innerHTML = `<div><small>Prochaine sortie</small><h2>${same}</h2><div style="color:var(--mute);font-size:.9rem">${fmt(f.d)}${f.us?" 🇺🇸":""}</div></div>
+    <div class="count">${n===0?"AUJOURD'HUI":n===1?"DEMAIN":n+' <span>jours</span>'}</div>`;
+}
+
+function renderChips(){
+  document.getElementById("chips").innerHTML = Object.entries(GENRES).map(([k,v]) =>
+    `<button class="chip${k===genre?" on":""}" data-g="${k}">${v}</button>`).join("");
+}
+
+function card(f){
+  const n = daysTo(f);
+  return `<article class="card">
+    <div class="banner g-${f.g}"><span class="genre">${GENRES[f.g]}</span><span class="em" aria-hidden="true">${f.e}</span></div>
+    <div class="body">
+      <div><div class="title">${esc(f.t)}</div>${f.o!==f.t?`<div class="orig">${esc(f.o)}</div>`:""}</div>
+      <div class="date"><span>📅 <b>${fmt(f.d)}</b>${f.us?'<span class="flag" title="Date de sortie américaine, date française pas encore annoncée">🇺🇸</span>':""}</span>
+        <span class="days${n<=14?" soon":""}">${label(n)}</span></div>
+      <div class="meta"><strong>Réalisation</strong>${esc(f.r)}</div>
+      <div class="meta"><strong>Casting</strong>${esc(f.c)}</div>
+      <p class="syn">${esc(f.s)}</p>
+      <div class="actions">
+        <a class="btn yt" href="${yt(f)}" target="_blank" rel="noopener">▶ Bande-annonce</a>
+        <a class="btn info" href="${ac(f)}" target="_blank" rel="noopener">Fiche AlloCiné</a>
+      </div>
+    </div></article>`;
+}
+
+function render(){
+  const q = query.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const list = upcoming.filter(f => (genre==="all" || f.g===genre) &&
+    (!q || (f.t+" "+f.o+" "+f.r+" "+f.c).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q)));
+  const main = document.getElementById("list");
+  if(!list.length){ main.innerHTML = '<p class="empty">Aucun film ne correspond à ta recherche.</p>'; return; }
+  let html = "", cur = "";
+  list.forEach((f,i) => {
+    const x = parse(f.d), key = MOIS[x.getMonth()]+" "+x.getFullYear();
+    if(key!==cur){ if(cur) html += "</div>"; html += `<h3 class="month">${key}</h3><div class="grid">`; cur = key; }
+    html += card(f);
+  });
+  main.innerHTML = html + "</div>";
+}
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  genre = b.dataset.g; renderChips(); render();
+});
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim(); render(); });
+
+renderNext(); renderChips(); render();
+</script>
+</body>
+</html>
