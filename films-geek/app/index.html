@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GeekReel</title>
+<meta name="description" content="L'appli des films geek à venir : dates, casting, bandes-annonces et ta liste perso.">
+<meta name="theme-color" content="#07080f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GeekReel">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07080f; --panel:#10131f; --panel2:#161a2a; --line:#242a40;
+    --txt:#e8ebf5; --mute:#8d94ad; --cyan:#22e4ff; --pink:#ff3ea5; --yel:#ffd23f;
+    --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.45;overscroll-behavior-y:none;
+    background-image:radial-gradient(circle at 10% -5%,rgba(34,228,255,.12),transparent 40%),radial-gradient(circle at 95% 0%,rgba(255,62,165,.11),transparent 40%);background-attachment:fixed}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+
+  /* Barre du haut */
+  .top{position:sticky;top:0;z-index:10;padding:calc(var(--top) + 12px) 16px 10px;background:rgba(7,8,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:auto}
+  .logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:.05em;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .install{display:none;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--yel);color:#1a1400}
+  .install.show{display:inline-block}
+  .search{max-width:760px;margin:10px auto 0;position:relative}
+  .search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 14px 10px 38px;font:inherit;font-size:16px}
+  .search input:focus{outline:2px solid var(--cyan);border-color:transparent}
+  .search::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.7}
+  .chips{max-width:760px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:6px 13px;border-radius:999px;font-size:.84rem;white-space:nowrap}
+  .chip.on{background:var(--cyan);color:#001318;border-color:var(--cyan);font-weight:600}
+
+  main{max-width:760px;margin:auto;padding:14px 16px calc(96px + var(--bot))}
+
+  /* Compte à rebours */
+  .hero{position:relative;overflow:hidden;border-radius:20px;padding:18px;margin-bottom:6px;border:1px solid var(--line);cursor:pointer}
+  .hero small{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;color:rgba(255,255,255,.75);font-weight:600}
+  .hero h2{font-size:1.3rem;line-height:1.2;margin:4px 0 2px;max-width:75%}
+  .hero .d{font-size:.88rem;color:rgba(255,255,255,.8)}
+  .hero .em{position:absolute;right:12px;top:6px;font-size:4.2rem;opacity:.9}
+  .clock{display:flex;gap:8px;margin-top:14px}
+  .clock div{background:rgba(0,0,0,.45);border-radius:10px;padding:6px 10px;text-align:center;min-width:56px}
+  .clock b{display:block;font-family:Orbitron,sans-serif;font-size:1.35rem;color:var(--yel)}
+  .clock span{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.7)}
+
+  .month{font-family:Orbitron,sans-serif;font-size:.85rem;color:var(--cyan);letter-spacing:.1em;margin:22px 0 10px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .month::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* Ligne de film */
+  .row{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px;cursor:pointer;transition:transform .12s}
+  .row:active{transform:scale(.985)}
+  .thumb{flex:0 0 62px;height:62px;border-radius:12px;display:grid;place-items:center;font-size:2rem}
+  .info{flex:1;min-width:0}
+  .info h3{font-size:1rem;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .info p{font-size:.8rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .info .when{font-size:.8rem;color:var(--yel);font-weight:600;margin-top:2px}
+  .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .days{font-size:.72rem;color:var(--mute);background:var(--panel2);padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .days.soon{background:var(--yel);color:#1a1400;font-weight:700}
+  .star{font-size:1.25rem;line-height:1;padding:4px;color:var(--mute)}
+  .star.on{color:var(--yel)}
+
+  .empty{text-align:center;color:var(--mute);padding:56px 12px}
+  .empty b{display:block;font-size:2.4rem;margin-bottom:8px}
+  .note{color:var(--mute);font-size:.76rem;text-align:center;margin-top:22px;line-height:1.5}
+
+  /* Barre d'onglets */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(12,14,24,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--bot));display:flex;justify-content:center}
+  nav .in{display:flex;max-width:520px;width:100%}
+  nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--mute);font-size:.7rem;font-weight:600;position:relative}
+  nav button i{font-style:normal;font-size:1.3rem;filter:grayscale(1);opacity:.7}
+  nav button.on{color:var(--cyan)}
+  nav button.on i{filter:none;opacity:1}
+  .badge[hidden]{display:none}
+  .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--pink);color:#fff;font-size:.62rem;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+
+  /* Fiche film (feuille du bas) */
+  .veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+  .veil.open{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:760px;margin:auto;background:var(--panel);border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0;
+    max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(18px + var(--bot))}
+  .sheet.open{transform:none}
+  .sheet .banner{height:150px;position:relative;display:flex;align-items:flex-end;padding:14px 18px;border-radius:22px 22px 0 0}
+  .sheet .banner .em{position:absolute;right:18px;top:14px;font-size:4.8rem}
+  .grab{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
+  .close{position:absolute;left:12px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.5);font-size:1rem}
+  .genre{background:rgba(0,0,0,.55);font-size:.7rem;padding:4px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .sbody{padding:16px 18px 4px;display:flex;flex-direction:column;gap:14px}
+  .sbody h2{font-size:1.4rem;line-height:1.2}
+  .sbody .orig{color:var(--mute);font-size:.85rem;margin-top:2px}
+  .facts{display:flex;gap:8px;flex-wrap:wrap}
+  .fact{background:var(--panel2);border-radius:10px;padding:8px 11px;font-size:.82rem}
+  .fact b{color:var(--yel)}
+  .meta strong{display:block;color:var(--mute);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
+  .meta{font-size:.92rem;color:#cdd2e3}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .act{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:var(--panel2);text-align:center}
+  .act.yt{background:var(--pink);border-color:var(--pink);color:#fff;grid-column:1/-1}
+  .act.fav.on{background:var(--yel);border-color:var(--yel);color:#1a1400}
+
+  .toast{position:fixed;left:50%;bottom:calc(90px + var(--bot));transform:translate(-50%,20px);background:#1f2438;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:.88rem;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .help{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.86rem;color:#cdd2e3;margin-top:14px}
+  .help b{color:var(--txt)}
+
+  .g-superhero{background:linear-gradient(135deg,#6a0f2e,#c41e3a 55%,#ff7a18)}
+  .g-sf{background:linear-gradient(135deg,#0b1f4a,#1662a8 55%,#22e4ff)}
+  .g-fantasy{background:linear-gradient(135deg,#1c3b1a,#3f7a2a 55%,#c9b458)}
+  .g-jeuvideo{background:linear-gradient(135deg,#2b0b4a,#6c2bd9 55%,#ff3ea5)}
+  .g-animation{background:linear-gradient(135deg,#4a2a00,#e08a00 55%,#ffd23f)}
+  .g-horreur{background:linear-gradient(135deg,#0a0a0a,#3b0b0b 55%,#7a1010)}
+  .g-monstres{background:linear-gradient(135deg,#062a2a,#0e6b5c 55%,#5ad1a1)}
+  @media (min-width:700px){ .sheet{bottom:auto;top:50%;border-radius:22px;border:1px solid var(--line);transform:translateY(-40%) scale(.96);opacity:0;pointer-events:none;transition:.22s}
+    .sheet.open{transform:translateY(-50%);opacity:1;pointer-events:auto} .grab{display:none} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="logo">GEEKREEL</div>
+    <button class="install" id="install">Installer l'appli</button>
+  </div>
+  <div class="search"><input type="search" id="q" placeholder="Film, réalisateur, acteur…" aria-label="Rechercher" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<nav aria-label="Navigation">
+  <div class="in">
+    <button data-tab="avenir" class="on"><i>📅</i>À venir</button>
+    <button data-tab="cine"><i>🍿</i>Au ciné</button>
+    <button data-tab="liste"><i>⭐</i>Ma liste<span class="badge" id="badge" hidden></span></button>
+  </div>
+</nav>
+
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Fiche du film"></section>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

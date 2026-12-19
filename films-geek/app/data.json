@@ -1,0 +1,246 @@
+{
+ "maj": "2026-12",
+ "films": [
+  {
+   "t": "Avengers : Doomsday",
+   "o": "Avengers: Doomsday",
+   "d": "2026-12-16",
+   "g": "superhero",
+   "e": "🛡️",
+   "r": "Anthony et Joe Russo",
+   "c": "Robert Downey Jr. (Docteur Fatalis), Chris Evans, Chris Hemsworth, Pedro Pascal, Channing Tatum, Anthony Mackie, Sebastian Stan, Patrick Stewart, Ian McKellen",
+   "s": "Avengers, X-Men et Quatre Fantastiques réunis face à Docteur Fatalis. Première partie du diptyque qui conclut la Saga du Multivers."
+  },
+  {
+   "t": "Dune : Troisième partie",
+   "o": "Dune: Part Three",
+   "d": "2026-12-16",
+   "g": "sf",
+   "e": "🏜️",
+   "r": "Denis Villeneuve",
+   "c": "Timothée Chalamet, Zendaya, Jason Momoa, Anya Taylor-Joy, Robert Pattinson",
+   "s": "Adaptation du Messie de Dune : douze ans plus tard, Paul Atréides est empereur et ses ennemis complotent pour le renverser."
+  },
+  {
+   "t": "Children of Blood and Bone",
+   "o": "Children of Blood and Bone",
+   "d": "2027-01-15",
+   "us": true,
+   "g": "fantasy",
+   "e": "🔮",
+   "r": "Gina Prince-Bythewood",
+   "c": "Thuso Mbedu, Amandla Stenberg, Damson Idris, Cynthia Erivo, Idris Elba, Viola Davis",
+   "s": "Zélie part rendre la magie volée à son peuple dans le royaume d'Orïsha. D'après le roman de Tomi Adeyemi."
+  },
+  {
+   "t": "Narnia : Le Neveu du magicien",
+   "o": "Narnia: The Magician's Nephew",
+   "d": "2027-02-12",
+   "us": true,
+   "g": "fantasy",
+   "e": "🦁",
+   "r": "Greta Gerwig",
+   "c": "Emma Mackey, Carey Mulligan, Daniel Craig, Meryl Streep, David McKenna, Beatrice Campbell",
+   "s": "Préquel racontant la naissance de Narnia. En salles d'abord, puis sur Netflix le 2 avril 2027."
+  },
+  {
+   "t": "Star Wars : Un nouvel espoir (ressortie 50 ans)",
+   "o": "Star Wars: A New Hope",
+   "d": "2027-02-19",
+   "us": true,
+   "g": "sf",
+   "e": "⭐",
+   "r": "George Lucas",
+   "c": "Mark Hamill, Harrison Ford, Carrie Fisher, Alec Guinness",
+   "s": "Le film original de 1977 revient au cinéma dans une version restaurée pour ses 50 ans."
+  },
+  {
+   "t": "Kaamelott – Deuxième volet (partie 2)",
+   "o": "Kaamelott",
+   "d": "2027-03-10",
+   "g": "fantasy",
+   "e": "⚔️",
+   "r": "Alexandre Astier",
+   "c": "Alexandre Astier et la troupe de Kaamelott (casting détaillé à confirmer)",
+   "s": "La suite de la saga arthurienne d'Alexandre Astier."
+  },
+  {
+   "t": "L'Exorciste : Martyrs",
+   "o": "The Exorcist: Martyrs",
+   "d": "2027-03-12",
+   "us": true,
+   "g": "horreur",
+   "e": "✝️",
+   "r": "Mike Flanagan",
+   "c": "Scarlett Johansson, Chiwetel Ejiofor, Diane Lane, Laurence Fishburne, Carla Gugino",
+   "s": "Une inspectrice du NYPD est rattrapée par son passé quand une force démoniaque s'en prend à son fils."
+  },
+  {
+   "t": "Sonic 4",
+   "o": "Sonic the Hedgehog 4",
+   "d": "2027-03-19",
+   "us": true,
+   "g": "jeuvideo",
+   "e": "💨",
+   "r": "Non communiqué",
+   "c": "Kristen Bell (Amy Rose)",
+   "s": "Le hérisson bleu de SEGA revient, avec l'arrivée d'Amy Rose. Synopsis pas encore dévoilé."
+  },
+  {
+   "t": "Godzilla x Kong : Supernova",
+   "o": "Godzilla x Kong: Supernova",
+   "d": "2027-03-26",
+   "us": true,
+   "g": "monstres",
+   "e": "🦖",
+   "r": "Grant Sputore",
+   "c": "Dan Stevens, Kaitlyn Dever, Jack O'Connell, Sam Neill, Delroy Lindo",
+   "s": "Les deux Titans du Monsterverse s'affrontent à nouveau. Histoire gardée secrète."
+  },
+  {
+   "t": "The Legend of Zelda",
+   "o": "The Legend of Zelda",
+   "d": "2027-04-28",
+   "g": "jeuvideo",
+   "e": "🗡️",
+   "r": "Wes Ball",
+   "c": "Bo Bragason (Zelda), Benjamin Evan Ainsworth (Link)",
+   "s": "Première adaptation en prises de vues réelles de la saga Nintendo, à Hyrule."
+  },
+  {
+   "t": "Star Wars : Starfighter",
+   "o": "Star Wars: Starfighter",
+   "d": "2027-05-26",
+   "g": "sf",
+   "e": "🚀",
+   "r": "Shawn Levy",
+   "c": "Ryan Gosling, Amy Adams, Matt Smith, Mia Goth, Aaron Pierre, Flynn Gray",
+   "s": "Histoire originale : Kade Auberon, un aventurier cynique, est entraîné dans un voyage dangereux par son passé."
+  },
+  {
+   "t": "Dragons 2",
+   "o": "How to Train Your Dragon 2",
+   "d": "2027-06-11",
+   "us": true,
+   "g": "fantasy",
+   "e": "🐉",
+   "r": "Dean DeBlois",
+   "c": "Mason Thames, Nico Parker",
+   "s": "Suite du remake en prises de vues réelles : Harold et ses amis face à une armée de dragons."
+  },
+  {
+   "t": "Spider-Man : Beyond the Spider-Verse",
+   "o": "Spider-Man: Beyond the Spider-Verse",
+   "d": "2027-06-23",
+   "g": "superhero",
+   "e": "🕷️",
+   "r": "Bob Persichetti, Justin K. Thompson",
+   "c": "Shameik Moore (Miles Morales)",
+   "s": "Coincé dans le mauvais univers, Miles Morales tente de rentrer chez lui. Conclusion de la trilogie animée."
+  },
+  {
+   "t": "Shrek 5",
+   "o": "Shrek 5",
+   "d": "2027-06-30",
+   "g": "animation",
+   "e": "🧅",
+   "r": "Walt Dohrn, Conrad Vernon",
+   "c": "Mike Myers, Eddie Murphy, Cameron Diaz, Zendaya, Marcello Hernández, Skyler Gisondo — VF : Alain Chabat, Lucien Jean-Baptiste",
+   "s": "Retour à Fort Fort Lointain pour l'ogre et sa bande."
+  },
+  {
+   "t": "Man of Tomorrow",
+   "o": "Man of Tomorrow",
+   "d": "2027-07-07",
+   "g": "superhero",
+   "e": "🦸",
+   "r": "James Gunn",
+   "c": "David Corenswet, Nicholas Hoult, Lars Eidinger (Brainiac), Rachel Brosnahan, Nathan Fillion, Isabela Merced",
+   "s": "Superman et Lex Luthor forment une alliance fragile contre Brainiac. Suite de Superman (2025)."
+  },
+  {
+   "t": "Minecraft 2",
+   "o": "A Minecraft Movie Squared",
+   "d": "2027-07-23",
+   "us": true,
+   "g": "jeuvideo",
+   "e": "⛏️",
+   "r": "Non communiqué",
+   "c": "Non communiqué",
+   "s": "Suite d'Un film Minecraft, chez Warner Bros. et Legendary."
+  },
+  {
+   "t": "Sans un bruit 3",
+   "o": "A Quiet Place Part III",
+   "d": "2027-07-30",
+   "us": true,
+   "g": "horreur",
+   "e": "🤫",
+   "r": "John Krasinski",
+   "c": "Non communiqué",
+   "s": "La famille Abbott revient. Intrigue gardée secrète."
+  },
+  {
+   "t": "Les Tortues Ninja : Mutant Mayhem 2",
+   "o": "Teenage Mutant Ninja Turtles: Mutant Mayhem 2",
+   "d": "2027-08-13",
+   "us": true,
+   "g": "animation",
+   "e": "🐢",
+   "r": "Jeff Rowe",
+   "c": "Non communiqué",
+   "s": "Suite du film animé de 2023 ; le premier laissait entrevoir la menace Shredder."
+  },
+  {
+   "t": "Les Simpson contre le futur : le film",
+   "o": "The Simpsons Movie 2",
+   "d": "2027-09-01",
+   "g": "animation",
+   "e": "🍩",
+   "r": "Rob Oliver, Mike B. Anderson",
+   "c": "Voix de la série",
+   "s": "Vingt ans après le premier film, la famille jaune revient au cinéma."
+  },
+  {
+   "t": "Le Grand Ailleurs",
+   "o": "The Great Beyond",
+   "d": "2027-09-29",
+   "g": "sf",
+   "e": "🌌",
+   "r": "J.J. Abrams",
+   "c": "Non communiqué",
+   "s": "Retour de J.J. Abrams à la réalisation, huit ans après L'Ascension de Skywalker."
+  },
+  {
+   "t": "Avengers : Secret Wars",
+   "o": "Avengers: Secret Wars",
+   "d": "2027-12-15",
+   "g": "superhero",
+   "e": "♾️",
+   "r": "Anthony et Joe Russo",
+   "c": "Robert Downey Jr., Tom Holland, Sadie Sink, Letitia Wright, Paul Bettany, Noah Jupe",
+   "s": "Un an après Doomsday, le final de la Saga du Multivers."
+  },
+  {
+   "t": "Le Seigneur des Anneaux : La Chasse à Gollum",
+   "o": "The Lord of the Rings: The Hunt for Gollum",
+   "d": "2027-12-15",
+   "g": "fantasy",
+   "e": "💍",
+   "r": "Andy Serkis",
+   "c": "Andy Serkis (Gollum), Ian McKellen, Elijah Wood, Lee Pace, Jamie Dornan, Kate Winslet, Leo Woodall, Anya Taylor-Joy",
+   "s": "Aragorn traque Gollum, entre Le Hobbit et La Communauté de l'Anneau."
+  },
+  {
+   "t": "The Batman : Partie II",
+   "o": "The Batman: Part II",
+   "d": "2028-02-18",
+   "us": true,
+   "g": "superhero",
+   "e": "🦇",
+   "r": "Matt Reeves",
+   "c": "Robert Pattinson",
+   "s": "La suite de The Batman (2022), repoussée à 2028."
+  }
+ ]
+}
